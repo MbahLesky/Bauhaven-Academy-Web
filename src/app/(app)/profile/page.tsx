@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getProfile, type Profile } from "@/lib/profile-queries";
+import { APP_RELEASES } from "@/lib/app-releases";
 import { ProfileHeaderEditor } from "@/components/profile/ProfileHeaderEditor";
 import { SignOutButton } from "@/components/profile/SignOutButton";
 import { Card, CardContent } from "@/components/ui/card";
@@ -43,15 +44,20 @@ export default async function ProfilePage() {
       <ProgrammesSection programmes={profile.programmes} />
 
       <Card className="mt-5 p-4 bg-neutral-50/70 border-neutral-200">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <div>
             <div className="font-semibold text-sm text-neutral-900">Bauhaven Hub for Android</div>
-            <div className="text-xs text-neutral-500">v1.1.2 (Build 4) • Standalone APK</div>
+            <div className="text-xs text-neutral-500">
+              Version {APP_RELEASES.hub.version} (Build {APP_RELEASES.hub.build}) • Android APK
+            </div>
+            <div className="mt-0.5 text-[11px] text-neutral-400">
+              Updated: {APP_RELEASES.hub.updatedAt}
+            </div>
           </div>
           <a
-            href="/downloads/bauhaven-hub.apk"
-            download="bauhaven-hub.apk"
-            className="rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:opacity-90 transition"
+            href={APP_RELEASES.hub.href}
+            download={APP_RELEASES.hub.filename}
+            className="shrink-0 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:opacity-90 transition"
           >
             Download
           </a>

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "@/lib/auth-actions";
+import { APP_RELEASES } from "@/lib/app-releases";
 import { signInSchema, type SignInInput } from "@/lib/schemas/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -134,14 +135,14 @@ export default function LoginPage() {
 
           <div className="mt-8 border-t border-neutral-100 pt-5 text-center">
             <a
-              href="/downloads/bauhaven-hub.apk"
-              download="bauhaven-hub.apk"
+              href={APP_RELEASES.hub.href}
+              download={APP_RELEASES.hub.filename}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-accent transition"
             >
               <svg className="h-4 w-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              Download Bauhaven Hub for Android (.apk)
+              Download Bauhaven Hub v{APP_RELEASES.hub.version} for Android (.apk)
             </a>
           </div>
         </form>

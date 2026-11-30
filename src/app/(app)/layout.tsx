@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLearnerContext } from "@/lib/enrolment";
 import { getHubTermsStatus } from "@/lib/terms-queries";
+import { APP_RELEASES } from "@/lib/app-releases";
 import { NotEnrolledNotice } from "@/components/app-shell/NotEnrolledNotice";
 import { PushNotificationBanner } from "@/components/notifications/PushNotificationBanner";
 import { TermsAcceptanceGate } from "@/components/terms/TermsAcceptanceGate";
@@ -39,15 +40,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <span className="font-display text-sm font-bold text-neutral-900">Bauhaven Hub</span>
         </div>
         <a
-          href="/downloads/bauhaven-hub.apk"
-          download="bauhaven-hub.apk"
+          href={APP_RELEASES.hub.href}
+          download={APP_RELEASES.hub.filename}
           className="flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent hover:bg-accent/20 transition"
-          title="Download Android App"
+          title={`Download Bauhaven Hub Android App (v${APP_RELEASES.hub.version} • Build ${APP_RELEASES.hub.build})`}
         >
           <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span>Get App</span>
+          <span>Get App (v{APP_RELEASES.hub.version})</span>
         </a>
       </header>
 
