@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getDueSoon, type MyTask } from "@/lib/task-queries";
 import { getAttendanceStats } from "@/lib/attendance-queries";
 import { getMyTuitionCoverage } from "@/lib/tuition-queries";
+import { getMySharedDocuments } from "@/lib/document-queries";
 import { formatEnrolmentStatus, getLearnerContext, programmeLabel } from "@/lib/enrolment";
 import { formatAssignmentStatus, STATUS_VARIANTS } from "@/lib/task-format";
 import { Card, CardContent } from "@/components/ui/card";
@@ -22,7 +23,7 @@ const QUICK_ACTIONS = [
 ] as const;
 
 export default async function DashboardPage() {
-  const [learner, dueSoon, attendance, tuition] = await Promise.all([
+  const [learner, dueSoon, attendance, tuition, sharedDocs] = await Promise.all([
     getLearnerContext(),
     // Home degrades rather than fails: a broken preview shouldn't cost the whole screen.
     getDueSoon(PREVIEW_TASK_COUNT).catch((error: unknown) => {
@@ -34,6 +35,7 @@ export default async function DashboardPage() {
       console.error("Tuition preview failed:", error);
       return null;
     }),
+    getMySharedDocuments().catch(() => []),
   ]);
 
   const enrolment = learner?.current ?? null;
@@ -69,6 +71,24 @@ export default async function DashboardPage() {
           </Link>
         ))}
       </div>
+
+      {sharedDocs.length > 0 && (
+        <Link href="/documents" className="mb-5 block">
+          <Card className="border-accent/30 bg-accent/5 transition hover:border-accent">
+            <CardContent className="flex items-center justify-between gap-3 px-4 py-3.5">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wide text-accent">
+                  Shared Bauhaven Documents
+                </div>
+                <div className="mt-0.5 text-sm font-semibold text-neutral-900">
+                  {sharedDocs.length} {sharedDocs.length === 1 ? "document" : "documents"} assigned to you
+                </div>
+              </div>
+              <span className="text-xs font-semibold text-accent">View →</span>
+            </CardContent>
+          </Card>
+        </Link>
+      )}
 
       <div className="mb-2 flex items-baseline justify-between">
         <span className="text-xs font-bold uppercase tracking-wide text-neutral-400">Due soon</span>

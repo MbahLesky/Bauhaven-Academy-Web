@@ -181,6 +181,92 @@ type IssueReportsRow = {
   created_at: string;
 };
 
+type StorageObjectsRow = {
+  id: string;
+  bucket_name: string;
+  object_path: string;
+  original_filename: string;
+  mime_type: string;
+  size_bytes: number;
+  classification: "public" | "internal" | "confidential" | "highly_confidential";
+  created_at: string;
+  deleted_at: string | null;
+};
+
+type AssetFoldersRow = {
+  id: string;
+  name: string;
+  description: string | null;
+  parent_id: string | null;
+  created_at: string;
+  deleted_at: string | null;
+};
+
+type AssetDocumentsRow = {
+  id: string;
+  folder_id: string | null;
+  title: string;
+  description: string | null;
+  kind: "file" | "link";
+  classification: "public" | "internal" | "confidential" | "highly_confidential";
+  status: "active" | "archived";
+  current_version: number;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
+};
+
+type AssetDocumentVersionsRow = {
+  id: string;
+  document_id: string;
+  version_number: number;
+  storage_object_id: string | null;
+  external_url: string | null;
+  change_note: string | null;
+  created_at: string;
+};
+
+type AssetDocumentAccessRow = {
+  id: string;
+  document_id: string | null;
+  folder_id: string | null;
+  profile_id: string;
+  expires_at: string | null;
+  note: string | null;
+  created_at: string;
+};
+
+type PolicyDocumentsRow = {
+  id: string;
+  policy_key: string;
+  version: string;
+  title: string;
+  audience: "all" | "admin" | "hub";
+  summary: string | null;
+  content_url: string;
+  content_markdown: string | null;
+  effective_at: string;
+  is_required: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+type PolicyAcceptancesRow = {
+  id: string;
+  profile_id: string;
+  policy_document_id: string;
+  accepted_at: string;
+  source_application:
+    | "website"
+    | "admin"
+    | "admin_web"
+    | "admin_mobile"
+    | "hub"
+    | "hub_mobile"
+    | "academy_web";
+  metadata: Json;
+};
+
 type TableShape<Row> = {
   Row: Row;
   Insert: Partial<Row>;
@@ -241,6 +327,13 @@ export type Database = {
       website_reviews: TableShape<WebsiteReviewsRow>;
       absence_requests: TableShape<AbsenceRequestsRow>;
       issue_reports: TableShape<IssueReportsRow>;
+      storage_objects: TableShape<StorageObjectsRow>;
+      asset_folders: TableShape<AssetFoldersRow>;
+      asset_documents: TableShape<AssetDocumentsRow>;
+      asset_document_versions: TableShape<AssetDocumentVersionsRow>;
+      asset_document_access: TableShape<AssetDocumentAccessRow>;
+      policy_documents: TableShape<PolicyDocumentsRow>;
+      policy_acceptances: TableShape<PolicyAcceptancesRow>;
     };
     Views: {
       participant_feedback: { Row: ParticipantFeedbackRow; Relationships: never[] };
@@ -251,6 +344,23 @@ export type Database = {
       get_my_active_roles: {
         Args: Record<string, never>;
         Returns: { role_code: string; scope_type: string; scope_id: string | null }[];
+      };
+      record_asset_document_event: {
+        Args: {
+          p_document_id: string;
+          p_event_type: string;
+          p_version_number?: number | null;
+          p_metadata?: Json;
+        };
+        Returns: undefined;
+      };
+      accept_policy_document: {
+        Args: {
+          p_policy_document_id: string;
+          p_source_application?: string;
+          p_metadata?: Json;
+        };
+        Returns: string;
       };
     };
     Enums: Record<string, never>;

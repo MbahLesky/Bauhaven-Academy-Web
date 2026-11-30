@@ -117,6 +117,14 @@ export default function LoginPage() {
             {isPending ? "Signing in…" : "Sign in"}
           </Button>
 
+          <p className="mt-4 text-center text-xs text-neutral-500">
+            By signing in, you agree to the{" "}
+            <Link href="/terms" className="font-semibold text-accent hover:underline">
+              Bauhaven Hub Terms &amp; Conditions
+            </Link>
+            .
+          </p>
+
           <p className="mt-6 text-center text-xs text-neutral-500">
             Have an activation code?{" "}
             <Link href="/activate" className="font-semibold text-accent hover:underline">

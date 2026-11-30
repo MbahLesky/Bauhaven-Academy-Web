@@ -47,7 +47,8 @@ export async function middleware(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/set-password") ||
     request.nextUrl.pathname.startsWith("/activate") ||
     request.nextUrl.pathname.startsWith("/auth/confirm") ||
-    request.nextUrl.pathname.startsWith("/auth/session");
+    request.nextUrl.pathname.startsWith("/auth/session") ||
+    request.nextUrl.pathname.startsWith("/terms");
 
   if (!user && !isAuthRoute && !isEmailLinkRoute) {
     const loginUrl = new URL("/login", request.url);

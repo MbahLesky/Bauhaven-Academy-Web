@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLearnerContext } from "@/lib/enrolment";
+import { getHubTermsStatus } from "@/lib/terms-queries";
 import { NotEnrolledNotice } from "@/components/app-shell/NotEnrolledNotice";
 import { PushNotificationBanner } from "@/components/notifications/PushNotificationBanner";
+import { TermsAcceptanceGate } from "@/components/terms/TermsAcceptanceGate";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Home" },
@@ -25,6 +27,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!learner) redirect("/login");
 
   if (learner.enrolments.length === 0) return <NotEnrolledNotice />;
+
+  const termsStatus = await getHubTermsStatus(learner.userId);
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col bg-background">
@@ -63,6 +67,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </Link>
         ))}
       </nav>
+
+      {termsStatus.pendingPolicies.length > 0 && (
+        <TermsAcceptanceGate pendingPolicies={termsStatus.pendingPolicies} />
+      )}
     </div>
   );
 }

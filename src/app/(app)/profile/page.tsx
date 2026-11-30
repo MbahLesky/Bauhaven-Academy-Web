@@ -9,9 +9,11 @@ import { Badge } from "@/components/ui/badge";
 export const dynamic = "force-dynamic";
 
 const PROFILE_LINKS = [
+  { href: "/documents", label: "Shared documents" },
   { href: "/testimony", label: "My feedback" },
   { href: "/requests", label: "My requests" },
   { href: "/report", label: "Reported issues" },
+  { href: "/terms", label: "Terms & Conditions" },
 ] as const;
 
 export default async function ProfilePage() {
