@@ -3,6 +3,7 @@ import { getProfile, type Profile } from "@/lib/profile-queries";
 import { APP_RELEASES } from "@/lib/app-releases";
 import { ProfileHeaderEditor } from "@/components/profile/ProfileHeaderEditor";
 import { SignOutButton } from "@/components/profile/SignOutButton";
+import { NotificationTestCard } from "@/components/notifications/NotificationTestCard";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -42,6 +43,8 @@ export default async function ProfilePage() {
 
       <ContactSection profile={profile} />
       <ProgrammesSection programmes={profile.programmes} />
+
+      <NotificationTestCard />
 
       <Card className="mt-5 p-4 bg-neutral-50/70 border-neutral-200">
         <div className="flex items-center justify-between gap-3">

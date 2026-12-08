@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { requestAndRegisterFcmToken, onForegroundFcmMessage } from "@/lib/firebase/fcm";
+import {
+  requestAndRegisterFcmToken,
+  onForegroundFcmMessage,
+  showBrowserNotification,
+} from "@/lib/firebase/fcm";
 import { Bell, Check, X } from "lucide-react";
 
 export function PushNotificationBanner() {
@@ -31,10 +35,11 @@ export function PushNotificationBanner() {
     // Handle incoming messages while the app is in the foreground
     const unsubscribe = onForegroundFcmMessage((payload) => {
       if (payload.notification?.title && Notification.permission === "granted") {
-        new Notification(payload.notification.title, {
+        showBrowserNotification(payload.notification.title, {
           body: payload.notification.body,
           icon: "/favicon.ico",
-        });
+          data: { url: payload.data?.url || "/dashboard" },
+        }).catch(() => {});
       }
     });
 

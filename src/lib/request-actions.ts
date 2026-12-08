@@ -54,7 +54,7 @@ export async function submitAbsenceRequest(input: AbsenceRequestInput): Promise<
     return { error: error.code === RLS_VIOLATION_CODE ? REFUSED_MESSAGE : GENERIC_MESSAGE };
   }
 
-  // Best-effort push notification to admin topic
+  // Best-effort push notification to active admins/coordinators (awaited so serverless runtimes don't drop it)
   const profile = await supabase
     .from("profiles")
     .select("full_name")
@@ -62,17 +62,30 @@ export async function submitAbsenceRequest(input: AbsenceRequestInput): Promise<
     .maybeSingle();
 
   const requesterName = profile.data?.full_name || "A participant";
+  const adminBaseUrl = (process.env.NEXT_PUBLIC_ADMIN_URL || "https://admin.bauhaven.com").replace(/\/+$/, "");
 
-  sendPushNotification({
-    topic: "admin_requests",
-    title: "New Absence Request",
-    body: `${requesterName} submitted an absence request (${parsed.data.start_date} to ${parsed.data.end_date}).`,
-    url: "/requests",
-    type: "new_absence_request",
-    data: {
-      requesterId: learner.userId,
-    },
-  }).catch((e) => console.warn("Absence request push notification failed:", e));
+  try {
+    await sendPushNotification({
+      topic: "admin_requests",
+      targetRoles: [
+        "super_admin",
+        "organisation_admin",
+        "platform_admin",
+        "programme_manager",
+        "program_manager",
+        "internship_coordinator",
+      ],
+      title: "New Absence Request",
+      body: `${requesterName} submitted an absence request (${parsed.data.start_date} to ${parsed.data.end_date}).`,
+      url: `${adminBaseUrl}/requests`,
+      type: "new_absence_request",
+      data: {
+        requesterId: learner.userId,
+      },
+    });
+  } catch (e) {
+    console.warn("Absence request push notification failed:", e);
+  }
 
   revalidatePath("/requests");
   return { error: null };
