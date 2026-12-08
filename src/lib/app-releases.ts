@@ -5,9 +5,9 @@
 export const APP_RELEASES = {
   hub: {
     name: "Bauhaven Hub",
-    version: "1.1.3",
-    build: 6,
-    updatedAt: "November 30, 2026",
+    version: "1.1.4",
+    build: 7,
+    updatedAt: "December 8, 2026",
     href: "/downloads/bauhaven-hub.apk",
     filename: "bauhaven-hub.apk",
   },
